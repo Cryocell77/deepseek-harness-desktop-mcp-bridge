@@ -28,7 +28,7 @@ for (const target of selected) {
     for (const path of ['src', 'tests', 'dist', 'plugins', '.agents', 'tsconfig.json'])
       await cp(join(root, path), join(stage, path), { recursive: true });
     const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-    const legacy = target.desktop !== '0.2.2-rc.1';
+    const legacy = target.cordis !== '4.1.0';
     if (legacy) delete pkg.devDependencies['@deepseek-ai/dsh-tool-executor-native'];
     // Historical Cordis packages must resolve as one tree, independently of the
     // preferred target's dependencies. npm overrides prevent nested copies.

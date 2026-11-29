@@ -95,7 +95,7 @@ async function compose(
   await ctx.loader.await();
   // Since 0.2.2, tool execution is selected by a separate official plugin.
   const desktop = ctx.pluginPackages.packageOf('@deepseek-ai/dsh-agent', import.meta.url)!.version;
-  if (desktop === '0.2.2-rc.1') {
+  if (SUPPORTED_DESKTOPS.find((target) => target.desktop === desktop)?.cordis === '4.1.0') {
     await ctx.loader.create({ name: '@deepseek-ai/dsh-tool-executor-native', config: {} });
     await ctx.loader.await();
   }

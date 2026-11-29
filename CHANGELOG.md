@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2-rc5 (unreleased)
+
+- Add DSH Desktop 0.2.2-rc.2, rc.3, rc.4 and rc.5 with Cordis 4.1.0 and Schemastery 3.19.0.
+- Retain all seven previously supported exact Desktop combinations.
+- Select the official native executor and dependency pins for every supported 0.2.2 release in the compatibility tests.
+- Update the portable Codex plugin, Desktop adapter, source audit and setup guides.
+
 ## 0.2.2-rc1 — 2026-11-07
 
 - Add DSH Desktop 0.2.2-rc.1 with Cordis 4.1.0 and Schemastery 3.19.0.

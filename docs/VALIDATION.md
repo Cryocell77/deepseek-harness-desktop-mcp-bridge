@@ -1,11 +1,15 @@
 # Validation / 验证记录
 
-Bridge **v0.2.2-rc1**, macOS arm64, **2026-11-07 (Asia/Hong_Kong)**. Earlier results: [v0.2.0](VALIDATION-v0.2.md).
+Bridge **v0.2.2-rc5**, macOS arm64, **2026-11-29 (Asia/Hong_Kong)**. Earlier results: [v0.2.0](VALIDATION-v0.2.md).
 
 ## Compatibility matrix
 
 | Desktop/core | Cordis | Schemastery | Typecheck | Automated suite | Live Desktop                 |
 | ------------ | ------ | ----------- | --------- | --------------- | ---------------------------- |
+| 0.2.2-rc.5   | 4.1.0  | 3.19.0      | Passed    | 27 passed       | Passed, local package        |
+| 0.2.2-rc.4   | 4.1.0  | 3.19.0      | Passed    | 27 passed       | —                            |
+| 0.2.2-rc.3   | 4.1.0  | 3.19.0      | Passed    | 27 passed       | —                            |
+| 0.2.2-rc.2   | 4.1.0  | 3.19.0      | Passed    | 27 passed       | —                            |
 | 0.2.2-rc.1   | 4.1.0  | 3.19.0      | Passed    | 27 passed       | Passed, local package        |
 | 0.2.0-rc.2   | 4.0.4  | 3.18.4      | Passed    | 27 passed       | Not tested                   |
 | 0.2.1-rc.4   | 4.0.5  | 3.18.5      | Passed    | 27 passed       | —                            |
@@ -15,6 +19,22 @@ Bridge **v0.2.2-rc1**, macOS arm64, **2026-11-07 (Asia/Hong_Kong)**. Earlier res
 | 0.2.1-rc.1   | 4.0.5  | 3.18.5      | Passed    | 27 passed       | Development build, see below |
 
 Run `npm run test:compatibility` to install each release's dependencies in a separate temporary directory and run typechecking and the full suite. Select one target with `-- --desktop 0.2.0-rc.2`. The tests use official Cordis, Loader, AgentLoop, Session, Preset and Default Model services with a scripted model provider; no API key is required.
+
+## 0.2.2-rc.2–rc.5 assessment
+
+Official source tags are pinned in `src/compatibility.json`. The installed macOS Desktop reports **0.2.2-rc.5**, and all guarded core manifests match, with Cordis **4.1.0** and Schemastery **3.19.0**. See the [source audit](UPSTREAM-AUDIT.md) for changes to guard results, Agent lifetime cancellation and Session event batches.
+
+The compatibility runner now selects the separate official native executor and matching Cordis dependency tree for every supported 0.2.2 release. Tests exercise actual official runtime services with a scripted model provider, including execution, follow-ups, monotonic permission guards, short-circuit resistance, cancellation of model requests and in-flight tools, deadlines and built-adapter activation/unload. All eleven exact dependency trees passed typechecking and 27 tests each under Node 24.21.0. A clean local package installation, portable bundle verification and production dependency audit passed.
+
+## 0.2.2-rc.5 live Desktop run
+
+On **2026-11-29 (Asia/Hong_Kong)**, bridge **0.2.2-rc5** was installed through the official Desktop-owned installer after Desktop had fully exited. Configuration, authentication token, tool allowlist and plugin composition were preserved. Desktop reopened and reported `runtime: existing-desktop`, `desktopVersion: 0.2.2-rc.5`, `adapter: dsh-v0.2.2-rc.5` and Cordis `4.1.0`.
+
+A fresh anonymous installation of the local archive exposed all 10 MCP tools and connected to that Host. An isolated session completed a real model task with the exact requested response. A duplicate follow-up returned the same task; cancellation settled as `cancelled` and its terminal result was available. Verification tasks were forgotten and the session closed, disappeared from the session list and retained its workspace.
+
+Live prompts requested no tools. Tool permission enforcement and in-flight tool cancellation were covered by the automated suite; allowed file edits and approval UI routing were not exercised in this live run. Task execution used the existing Desktop provider without copying model credentials or starting a separate DSH CLI/Web runtime.
+
+中文：本地 **0.2.2-rc5** 适配器已在官方 Desktop **0.2.2-rc.5** 通过真实任务、请求去重、取消、结果读取和会话关闭验证。原配置、token 和工具白名单保持不变；验证会话已关闭，隔离工作区保留。
 
 ## 0.2.2-rc.1 assessment
 
