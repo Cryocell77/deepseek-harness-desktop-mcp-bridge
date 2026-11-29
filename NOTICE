@@ -11,6 +11,10 @@ Tested targets:
 - dsh-v0.2.1-rc.4 / 504a01a9578abc2c6f1fb896b1dc322c9fe24f66
 - dsh-v0.2.1-rc.5 / b830ec950faba0a46dda564be3e2d854afed94f1
 - dsh-v0.2.2-rc.1 / 66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db
+- dsh-v0.2.2-rc.2 / ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c
+- dsh-v0.2.2-rc.3 / 38a6a5c965aa99ab525161efb7cc5cf1fe62fced
+- dsh-v0.2.2-rc.4 / 3f321d32bfe382212a8ed8785c1d47a5a300aa23
+- dsh-v0.2.2-rc.5 / 9c2670d3bce5275e0d1610272958121af87787bb
 No Desktop binary, credentials, model weights or branded artwork are bundled.
 Upstream license is retained below for attribution. Dependencies retain their own licenses.
 

@@ -1,5 +1,7 @@
 # Install from npm
 
+For Desktop **0.2.2-rc.2–rc.5**, build **0.2.2-rc5** from source using the [standalone guide](STANDALONE-MCP.md). The published npm version below supports Desktop through 0.2.2-rc.1.
+
 [简体中文](NPM.zh-CN.md) · [README](../README.md) · [Permissions](USAGE.md)
 
 The `dsh-desktop-mcp-bridge` package contains the standalone MCP server and the DSH Desktop adapter. It requires Node >=24.9 and a supported official Desktop version. Codex plugin users can continue using the bundled server and adapter; register one MCP route at a time.
